@@ -118,6 +118,46 @@
     "mainEntity": [
       {
         "@type": "Question",
+        "name": "Hacettepe Tıp 2026 başarı sıralaması kaç?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "2026 YKS'de Hacettepe Tıp (6 Yıllık) 537,80956 taban puan ve 1.586 başarı sırasıyla, Tıp (İngilizce) (6 Yıllık) 541,38019 taban puan ve 965 başarı sırasıyla doldu."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Hacettepe Diş Hekimliği 2026 başarı sıralaması kaç?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "2026 YKS'de Hacettepe Diş Hekimliği (5 Yıllık) programı SAY puan türünde 493,49656 taban puan ve 24.599 başarı sırasıyla doldu."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Hacettepe Eczacılık 2026 başarı sıralaması kaç?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "2026 YKS'de Hacettepe Eczacılık (5 Yıllık) programı SAY puan türünde 486,11225 taban puan ve 30.718 başarı sırasıyla doldu."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Hacettepe Hemşirelik 2026 başarı sıralaması kaç?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "2026 YKS'de Hacettepe Hemşirelik (4 Yıllık) programı SAY puan türünde 458,88911 taban puan ve 55.247 başarı sırasıyla doldu."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Hacettepe Psikoloji 2026 başarı sıralaması kaç?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "2026 YKS'de Hacettepe Psikoloji (4 Yıllık) programı EA puan türünde 449,12607 taban puan ve 5.478 başarı sırasıyla doldu."
+        }
+      },
+      {
+        "@type": "Question",
         "name": "Hacettepe Türkiye'de kaçıncı sırada?",
         "acceptedAnswer": {
           "@type": "Answer",
@@ -219,6 +259,16 @@
             <div class="mb-6">
                 <input id="bolumArama" type="search" aria-label="Bölüm adı ara" placeholder="Bölüm adı ara..." class="border border-gray-300 rounded-lg px-4 py-2 w-full max-w-md focus:outline-none focus:ring-2 focus:ring-red-200" oninput="bolumFiltrele()">
             </div>
+            <nav class="mb-4 text-sm" aria-label="Bölüme hızlı geçiş">
+                <span class="font-semibold text-gray-800 mr-2">Hızlı geçiş:</span>
+                <a href="#tip" class="text-red-600 underline mr-3">Tıp</a>
+                <a href="#tip-ingilizce" class="text-red-600 underline mr-3">Tıp (İngilizce)</a>
+                <a href="#dis-hekimligi" class="text-red-600 underline mr-3">Diş Hekimliği</a>
+                <a href="#eczacilik" class="text-red-600 underline mr-3">Eczacılık</a>
+                <a href="#hemsirelik" class="text-red-600 underline mr-3">Hemşirelik</a>
+                <a href="#psikoloji" class="text-red-600 underline mr-3">Psikoloji</a>
+                <a href="#hukuk" class="text-red-600 underline">Hukuk</a>
+            </nav>
             <div class="table-scroll">
                 <table id="siralamalarTablo">
                     <thead>
@@ -234,7 +284,7 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
+                        <tr id="tip-ingilizce">
                             <td rowspan="5" class="uni">Tıp Fakültesi</td>
                             <td rowspan="5" class="bolum">Tıp (İngilizce) (6 Yıllık)</td>
                             <td rowspan="5" class="puan">SAY</td>
@@ -272,7 +322,7 @@
                             <td>537,51226</td>
                             <td>1.482</td>
                           </tr>
-                        <tr>
+                        <tr id="tip">
                             <td rowspan="5" class="uni">Tıp Fakültesi</td>
                             <td rowspan="5" class="bolum">Tıp (6 Yıllık)</td>
                             <td rowspan="5" class="puan">SAY</td>
@@ -500,7 +550,7 @@
                             <td>495,09476</td>
                             <td>20.727</td>
                           </tr>
-                        <tr>
+                        <tr id="dis-hekimligi">
                             <td rowspan="5" class="uni">Diş Hekimliği Fakültesi</td>
                             <td rowspan="5" class="bolum">Diş Hekimliği (5 Yıllık)</td>
                             <td rowspan="5" class="puan">SAY</td>
@@ -614,7 +664,7 @@
                             <td>457,26711</td>
                             <td>50.290</td>
                           </tr>
-                        <tr>
+                        <tr id="eczacilik">
                             <td rowspan="5" class="uni">Eczacılık Fakültesi</td>
                             <td rowspan="5" class="bolum">Eczacılık (5 Yıllık)</td>
                             <td rowspan="5" class="puan">SAY</td>
@@ -859,7 +909,7 @@
                             <td>381,28618</td>
                             <td>128.652</td>
                           </tr>
-                        <tr>
+                        <tr id="hemsirelik">
                             <td rowspan="5" class="uni">Hemşirelik Fakültesi</td>
                             <td rowspan="5" class="bolum">Hemşirelik (4 Yıllık)</td>
                             <td rowspan="5" class="puan">SAY</td>
@@ -2195,7 +2245,7 @@
                             <td>310,71648</td>
                             <td>280.042</td>
                           </tr>
-                        <tr>
+                        <tr id="hukuk">
                             <td rowspan="5" class="uni">Hukuk Fakültesi</td>
                             <td rowspan="5" class="bolum">Hukuk (4 Yıllık)</td>
                             <td rowspan="5" class="puan">EA</td>
@@ -2233,7 +2283,7 @@
                             <td>459,60861</td>
                             <td>6.201</td>
                           </tr>
-                        <tr>
+                        <tr id="psikoloji">
                             <td rowspan="5" class="uni">Edebiyat Fakültesi</td>
                             <td rowspan="5" class="bolum">Psikoloji (4 Yıllık)</td>
                             <td rowspan="5" class="puan">EA</td>
@@ -4573,13 +4623,28 @@
                 </table>
             </div>
             <p class="text-center text-red-700 text-sm mt-8">Kaynak: 2026 verileri ÖSYM 2026-YKS Yerleştirme Sonuçları (TABLO-3 / TABLO-4, 18.08.2026); 2022-2025 verileri YÖK Atlas. Son güncelleme: 20.08.2026. Tercih yapmadan önce mutlaka resmi kaynaklara (ÖSYM, YÖK) başvurunuz.</p>
+
+                <section class="hb-card" aria-labelledby="bolum-sss">
+                    <h2 id="bolum-sss" class="text-xl font-semibold text-gray-900 mb-3">Bölüm Sıralamaları: Sık Sorulan Sorular</h2>
+                    <h3 class="text-base font-semibold text-gray-900 mt-4 mb-1">Hacettepe Tıp 2026 başarı sıralaması kaç?</h3>
+                    <p class="text-gray-700 text-sm">2026 YKS'de Hacettepe Tıp (6 Yıllık) 537,80956 taban puan ve 1.586 başarı sırasıyla, Tıp (İngilizce) (6 Yıllık) 541,38019 taban puan ve 965 başarı sırasıyla doldu.</p>
+                    <h3 class="text-base font-semibold text-gray-900 mt-4 mb-1">Hacettepe Diş Hekimliği 2026 başarı sıralaması kaç?</h3>
+                    <p class="text-gray-700 text-sm">2026 YKS'de Hacettepe Diş Hekimliği (5 Yıllık) programı SAY puan türünde 493,49656 taban puan ve 24.599 başarı sırasıyla doldu.</p>
+                    <h3 class="text-base font-semibold text-gray-900 mt-4 mb-1">Hacettepe Eczacılık 2026 başarı sıralaması kaç?</h3>
+                    <p class="text-gray-700 text-sm">2026 YKS'de Hacettepe Eczacılık (5 Yıllık) programı SAY puan türünde 486,11225 taban puan ve 30.718 başarı sırasıyla doldu.</p>
+                    <h3 class="text-base font-semibold text-gray-900 mt-4 mb-1">Hacettepe Hemşirelik 2026 başarı sıralaması kaç?</h3>
+                    <p class="text-gray-700 text-sm">2026 YKS'de Hacettepe Hemşirelik (4 Yıllık) programı SAY puan türünde 458,88911 taban puan ve 55.247 başarı sırasıyla doldu.</p>
+                    <h3 class="text-base font-semibold text-gray-900 mt-4 mb-1">Hacettepe Psikoloji 2026 başarı sıralaması kaç?</h3>
+                    <p class="text-gray-700 text-sm">2026 YKS'de Hacettepe Psikoloji (4 Yıllık) programı EA puan türünde 449,12607 taban puan ve 5.478 başarı sırasıyla doldu.</p>
+                </section>
         
                 <section class="hb-card">
                     <h2 class="text-xl font-semibold text-gray-900 mb-3">İlgili İçerikler</h2>
                     <ul class="space-y-2">
-                    <li><a href="/page/akademik-takvim.html" class="text-red-600 hover:text-red-700">Hacettepe Akademik Takvim 2026-2027</a></li>
-                    <li><a href="/page/barinma.html" class="text-red-600 hover:text-red-700">Barınma</a></li>
-                    <li><a href="cevredeki-kyklar.html" class="text-red-600 hover:text-red-700">Çevredeki KYK'lar</a></li>
+                    <li><a href="/page/siralama-hesapla.html" class="text-red-600 hover:text-red-700">Sıralamamla Nereye Girerim?</a></li>
+                    <li><a href="/page/tercih-donemi.html" class="text-red-600 hover:text-red-700">Tercih Dönemi Rehberi</a></li>
+                    <li><a href="/page/bolumler.html" class="text-red-600 hover:text-red-700">Hacettepe Bölümleri</a></li>
+                    <li><a href="/page/burslar.html" class="text-red-600 hover:text-red-700">Burslar</a></li>
                     </ul>
                 </section>
         </main>
