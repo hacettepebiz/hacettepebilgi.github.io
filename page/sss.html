@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/img/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png">
+    <link rel="icon" href="../assets/img/favicon.ico">
+    <link rel="manifest" href="../assets/img/site.webmanifest">
+    <meta name="theme-color" content="#dc2626">
+    <link rel="stylesheet" href="../assets/hbiz.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <link rel="stylesheet" href="/assets/fonts/fonts.css">
+    <style>
+        body {
+            font-family: var(--font);
+            background-color: #f9fafb;
+            background-image: 
+                radial-gradient(circle at 25px 25px, rgba(239, 68, 68, 0.05) 2%, transparent 0%),
+                radial-gradient(circle at 75px 75px, rgba(239, 68, 68, 0.05) 2%, transparent 0%);
+            background-size: 100px 100px;
+        }
+        .news-content {
+            display: none;
+            transition: all 0.3s ease-in-out;
+        }
+        .news-content.active {
+            display: block;
+        }
+        .skip-link {
+            position: absolute;
+            top: -100px;
+            left: 0;
+            padding: 8px;
+            background: #fff;
+            border: 2px solid #ef4444;
+            color: #ef4444;
+            transition: top 0.3s ease;
+        }
+        .skip-link:focus {
+            top: 0;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        .faq-card {
+            transition: all 0.3s ease;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+        .faq-card:hover {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transform: translateY(-2px);
+        }
+        .faq-button {
+            transition: all 0.2s ease;
+        }
+        .faq-button:hover {
+            background-color: #FEF2F2;
+        }
+        .faq-content {
+            transition: all 0.3s ease;
+        }
+        .header-gradient {
+            background: linear-gradient(135deg, #ffffff 0%, #fef2f2 100%);
+        }
+        .search-wrapper {
+            max-width: 700px;
+            margin: 0;
+            position: relative;
+        }
+        .search-box {
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.1);
+            padding: 16px 24px;
+            display: flex;
+            align-items: center;
+            border: 2px solid #f1f5f9;
+            transition: all 0.3s ease;
+        }
+        .search-box:focus-within {
+            border-color: #ef4444;
+            box-shadow: 0 10px 30px -5px rgba(239, 68, 68, 0.15);
+        }
+        .search-icon {
+            color: #ef4444;
+            margin-right: 16px;
+            flex-shrink: 0;
+        }
+        .search-input {
+            border: none;
+            background: transparent;
+            width: 100%;
+            font-size: 18px;
+            color: #1f2937;
+            font-weight: 500;
+        }
+        .search-input:focus {
+            outline: none;
+        }
+        .search-input::placeholder {
+            color: #9ca3af;
+            font-weight: 400;
+        }
+    </style>
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Hacettepe Bilgi">
+    <meta property="og:type" content="article">
+    <meta property="og:image" content="https://hacettepe.biz/assets/img/og-image.png">
+    <meta property="og:site_name" content="Hacettepe Bilgilendirme">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:image" content="https://hacettepe.biz/assets/img/og-image.png">
+    <title>Hacettepe Sıkça Sorulan Sorular | Kayıt, Yurt ve Kampüs Yaşamı</title>
+    <meta name="description" content="Hacettepe Üniversitesi kayıt, ders seçimi, oryantasyon, KYK yurtları, hazırlık sınavı ve kampüs yaşamı sıkça sorulan sorular ve detaylı yanıtları.">
+    <meta name="keywords" content="hacettepe sss, hacettepe oryantasyon zorunlu mu, hacettepe ders seçimi ne zaman, hacettepe hazırlık sınavı, hacettepe kyk yurtları">
+    <meta property="og:title" content="Hacettepe Sıkça Sorulan Sorular | Kayıt, Yurt ve Kampüs Yaşamı">
+    <meta property="og:description" content="Hacettepe Üniversitesi kayıt, ders seçimi, oryantasyon, KYK yurtları, hazırlık sınavı ve kampüs yaşamı sıkça sorulan sorular ve detaylı yanıtları.">
+    <meta property="og:url" content="https://hacettepe.biz/page/sss.html">
+    <meta name="twitter:title" content="Hacettepe Sıkça Sorulan Sorular | Kayıt, Yurt ve Kampüs Yaşamı">
+    <meta name="twitter:description" content="Hacettepe Üniversitesi kayıt, ders seçimi, oryantasyon, KYK yurtları, hazırlık sınavı ve kampüs yaşamı sıkça sorulan sorular ve detaylı yanıtları.">
+    <link rel="canonical" href="https://hacettepe.biz/page/sss.html">
+    <script type="application/ld+json">
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Oryantasyona katılmam zorunlu mu?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "ÜNİ 101 Üniversite Yaşamına Giriş dersi zorunludur. Oryantasyonun diğer etkinlikleri için ilgili birimin duyurularını takip edin. Dersi hiç almamış veya başarısız olanlar için 2026-2027 güz telafisi 21-30 Aralık 2026 tarihlerindedir; kayıt koşulları ve resmî bağlantılar akademik takvim sayfasında yer alır."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Dersler ne zaman başlıyor?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Güz dönemi oryantasyon programı ve ders başlangıç tarihleri Akademik Takvimde ilan edilmektedir. Akademik takvime erişmek ve tarihleri incelemek için tıklayınız."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Kayıt işlemlerini nasıl yapabilirim?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Kayıt işlemlerini e-Devlet üzerinden (e-Kayıt) gerçekleştirebilirsiniz. E-kayıt yaptıktan sonra, başka bir yüz yüze işlem yapmanıza gerek yoktur."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Hazırlık seviye belirleme sınavına nerede gireceğim?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Hazırlık sınavına hangi bina ve hangi derslikte gireceğinizi öğrenmek ve güncel duyuruları takip etmek için YDYO Web Sayfası'nı ziyaret edebilirsiniz."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Hazırlık sınıfı muafiyet sınavı ne zaman?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Hazırlık sınıfı muafiyet ve düzey belirleme sınavı tarihleri Yabancı Diller Yüksekokulu tarafından ilan edilir. Kesin tarih ve detaylar için Hazırlık Rehberi'ni inceleyebilirsiniz."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Zorunlu hazırlık atlama/muafiyet sınavına nasıl başvurabilirim?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Zorunlu hazırlık atlama sınavına başvuru yapmanıza gerek yoktur. Düzey belirleme sınavından yeterli notu alırsanız otomatik olarak dahil edilirsiniz, Yabancı Diller Yüksekokulu muafiyet sınavına girmeye hak kazanan öğrencileri duyuracaktır."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Kredi sistemi nasıl işliyor?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Dört yıllık programlarda mezuniyet için toplam 240 AKTS tamamlanır. Bir dönemde ilk dört yarıyılda en fazla 30, beşinci yarıyıldan itibaren en fazla 40 AKTS alınabilir; bunlar zorunlu miktar değil, üst sınırdır. İki ve beş yıllık programlar ile not kuralları için sınav, not ve AKTS kurallarına bakın. Tıp ve Diş Hekimliği fakülteleri bu kuralların kapsamı dışındadır."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Hazırlık sınıfı zorunlu mu?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Eğer bölümünüz %100 veya %30 İngilizce ise zorunludur. Değilse isteğe bağlı hazırlık alabilirsiniz. Detaylı bilgi için tıklayınız."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Öğrenci e-postamı nasıl alabilirim?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Kayıt olduktan sonra size SMS ile Hacettepe uzantılı e-posta bilgileri gelecektir. Eğer gelmediyse Hacettepe Portal üzerinden kullanıcı adı ve şifre alıp erişebilirsiniz."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Hazırlık seviye belirleme sınavı online mı yoksa yüz yüze mi?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Hazırlık seviye belirleme sınavı yüz yüze yapılacaktır. Hazırlık hakkında detaylı bilgi için tıklayınız."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Beytepe'de hangi bölümler var?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Beytepe kampüsünde sağlık bölümleri ve meslek yüksek okulları dışındaki çoğu bölüm yer almaktadır. Beytepe kampüsündeki fakültelerin listesi için tıklayınız."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Hacettepe yurtları ve öğrenci evi çıkmazsa ne yapabilirim?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Beytepe kampüsü içerisinde Beytepe Kız KYK yurdu ve kampüste sayılan Emine Şerife Hanım kız KYK yurdu bulunmaktadır. Bu yurtlara becayiş yapabilirsiniz. Kampüste erkek KYK yurdu bulunmamaktadır. Özel yurt olarak Parlar Kız Öğrenci yurdu ve Atatepe Öğrenci Yurdu bulunmaktadır. Barınma olanakları hakkında detaylı bilgiye Barınma sayfasından, çevredeki kyk yurtlarına ise çevredeki KYK'lar sayfasından bakabilirsiniz."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Online kayıt yeterli mi, ayrıca yüz yüze işlem yapmam gerekiyor mu?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "E-kayıt işlemi yeterlidir. Yüz yüze işlem yapmanıza gerek yoktur."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Kampüste servis var mı?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Okul servisi ihaleyle belirlenir ve dönem başında açıklanır. Şu an için kesin bilgi bulunmamaktadır."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Okul yemekhanesi akşamları açık mı?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Hacettepe Üniversitesi yemekhanesi 3 öğün yemek vermektedir. Saat 19.00'da kapanmaktadır."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Beytepe yurdu ve KYK yurdu aynı anda başvuru yapılabilir mi?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Evet, hem Hacettepe yurtlarına hem de KYK yurtlarına başvuru yapabilirsiniz. Her iki yurda da kabul edildiğinizde birini tercih edebilirsiniz."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Ders seçimi ne zaman ve nasıl yapılacak?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Ders seçimi tarihleri akademik takvimde belirtilmiştir. Kesin tarih ve detaylar için buraya tıklayınız."
+        }
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Ana Sayfa",
+        "item": "https://hacettepe.biz/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Sıkça Sorulan Sorular",
+        "item": "https://hacettepe.biz/page/sss.html"
+      }
+    ]
+  }
+]
+    </script>
+    <link rel="stylesheet" href="../assets/tailwind.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Ana içeriğe git</a>
+
+    <div class="min-h-screen flex flex-col">
+        <!-- Navbar -->
+        <div id="app" class="min-h-screen flex flex-col">
+            <!-- hbiz Navbar -->
+        <nav class="hb-nav" role="navigation" aria-label="Ana menü">
+            <div class="hb-nav-inner">
+                <a href="/" class="hb-nav-logo" aria-label="Ana sayfaya dön">
+                    <img src="../assets/img/logo-120.png" alt="Hacettepe.biz logosu" width="36" height="36">
+                    <span>Hacettepe.biz</span>
+                </a>
+                <button class="hb-nav-toggle" aria-label="Menüyü aç/kapat" onclick="this.nextElementSibling.classList.toggle('open')">
+                    <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+                <ul class="hb-nav-links">
+                    <li><a href="/">Ana Sayfa</a></li>
+                    <li><a href="/page/akademik-takvim.html">Akademik Takvim</a></li>
+                    <li><a href="/page/barinma.html">Barınma</a></li>
+                    <li><a href="/page/siralamalar.html">Bölüm Sıralamaları</a></li>
+                    <li><a href="/page/bolumler.html">Bölümler</a></li>
+                    <li><a href="/page/kampus-olanaklari.html">Kampüs</a></li>
+                    <li><a href="/page/ogrenci-topluluklari.html">Topluluklar</a></li>
+                </ul>
+            </div>
+        </nav>
+        <!-- Breadcrumb -->
+        <nav class="hb-breadcrumb" aria-label="Sayfa konumu">
+            <div class="hb-breadcrumb-inner">
+                <a href="/">Ana Sayfa</a>
+                <span class="sep" aria-hidden="true">›</span>
+                <span class="current">Sıkça Sorulan Sorular</span>
+            </div>
+        </nav>
+
+        <!-- hbiz Hero -->
+        <div class="hb-hero">
+            <div class="hb-hero-inner">
+                <h1>Hacettepe Sıkça Sorulan Sorular</h1>
+                <p>Hacettepe öğrencilerinin en çok sorduğu kayıt, kampüs ve öğrenci yaşamı sorularına hızlı yanıtlar burada.</p>
+            </div>
+        </div>
+
+        <main id="main-content" class="flex-grow container mx-auto px-4 py-8" role="main">
+            <div class="mb-12">
+                <div class="search-wrapper">
+                    <div class="search-box">
+                        <svg class="search-icon w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                        </svg>
+                        <input type="search" 
+                               id="faq-search"
+                               placeholder="Hacettepe Üniversitesi hakkında soru ara..." 
+                               class="search-input"
+                               aria-label="SSS içinde arama yap">
+                    </div>
+                </div>
+            </div>
+
+            <div class="max-w-3xl space-y-4" id="faq-container" role="list">
+                <div class="faq-card bg-white rounded-lg border border-gray-100 p-6" role="listitem">
+                    <h2>
+                        <button type="button" class="faq-button w-full text-left flex justify-between items-center" aria-expanded="false" aria-controls="sss-1">
+                            <span class="text-lg font-medium text-gray-900">Oryantasyona katılmam zorunlu mu?</span>
+                            <svg class="w-5 h-5 text-gray-500 transform transition-transform" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                        </button>
+                    </h2>
+                    <div class="faq-content mt-4 text-gray-600" id="sss-1">ÜNİ 101 Üniversite Yaşamına Giriş dersi zorunludur. Oryantasyonun diğer etkinlikleri için ilgili birimin duyurularını takip edin. Dersi hiç almamış veya başarısız olanlar için 2026-2027 güz telafisi 21-30 Aralık 2026 tarihlerindedir; kayıt koşulları ve resmî bağlantılar <a href="/page/akademik-takvim.html#uni101-telafi" class="text-red-600 underline">akademik takvim sayfasında</a> yer alır.</div>
+                </div>
+                <div class="faq-card bg-white rounded-lg border border-gray-100 p-6" role="listitem">
+                    <h2>
+                        <button type="button" class="faq-button w-full text-left flex justify-between items-center" aria-expanded="false" aria-controls="sss-2">
+                            <span class="text-lg font-medium text-gray-900">Dersler ne zaman başlıyor?</span>
+                            <svg class="w-5 h-5 text-gray-500 transform transition-transform" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                        </button>
+                    </h2>
+                    <div class="faq-content mt-4 text-gray-600" id="sss-2">Güz dönemi oryantasyon programı ve ders başlangıç tarihleri Akademik Takvimde ilan edilmektedir. <br>Akademik takvime erişmek ve tarihleri incelemek için <a href="/page/akademik-takvim.html" class="text-red-600 hover:text-red-700">tıklayınız</a>.</div>
+                </div>
+                <div class="faq-card bg-white rounded-lg border border-gray-100 p-6" role="listitem">
+                    <h2>
+                        <button type="button" class="faq-button w-full text-left flex justify-between items-center" aria-expanded="false" aria-controls="sss-3">
+                            <span class="text-lg font-medium text-gray-900">Kayıt işlemlerini nasıl yapabilirim?</span>
+                            <svg class="w-5 h-5 text-gray-500 transform transition-transform" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                        </button>
+                    </h2>
+                    <div class="faq-content mt-4 text-gray-600" id="sss-3">Kayıt işlemlerini e-Devlet üzerinden (e-Kayıt) gerçekleştirebilirsiniz. E-kayıt yaptıktan sonra, başka bir yüz yüze işlem yapmanıza gerek yoktur.</div>
+                </div>
+                <div class="faq-card bg-white rounded-lg border border-gray-100 p-6" role="listitem">
+                    <h2>
+                        <button type="button" class="faq-button w-full text-left flex justify-between items-center" aria-expanded="false" aria-controls="sss-4">
+                            <span class="text-lg font-medium text-gray-900">Hazırlık seviye belirleme sınavına nerede gireceğim?</span>
+                            <svg class="w-5 h-5 text-gray-500 transform transition-transform" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                        </button>
+                    </h2>
+                    <div class="faq-content mt-4 text-gray-600" id="sss-4">Hazırlık sınavına hangi bina ve hangi derslikte gireceğinizi öğrenmek ve güncel duyuruları takip etmek için <a href="https://ydyo.hacettepe.edu.tr" target="_blank" rel="noopener" class="text-red-600 hover:text-red-700">YDYO Web Sayfası</a>'nı ziyaret edebilirsiniz.</div>
+                </div>
+                <div class="faq-card bg-white rounded-lg border border-gray-100 p-6" role="listitem">
+                    <h2>
+                        <button type="button" class="faq-button w-full text-left flex justify-between items-center" aria-expanded="false" aria-controls="sss-5">
+                            <span class="text-lg font-medium text-gray-900">Hazırlık sınıfı muafiyet sınavı ne zaman?</span>
+                            <svg class="w-5 h-5 text-gray-500 transform transition-transform" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                        </button>
+                    </h2>
+                    <div class="faq-content mt-4 text-gray-600" id="sss-5">Hazırlık sınıfı muafiyet ve düzey belirleme sınavı tarihleri Yabancı Diller Yüksekokulu tarafından ilan edilir. Kesin tarih ve detaylar için <a href="hazirlik.html" class="text-red-600 hover:text-red-700">Hazırlık Rehberi</a>'ni inceleyebilirsiniz.</div>
+                </div>
+                <div class="faq-card bg-white rounded-lg border border-gray-100 p-6" role="listitem">
+                    <h2>
+                        <button type="button" class="faq-button w-full text-left flex justify-between items-center" aria-expanded="false" aria-controls="sss-6">
+                            <span class="text-lg font-medium text-gray-900">Zorunlu hazırlık atlama/muafiyet sınavına nasıl başvurabilirim?</span>
+                            <svg class="w-5 h-5 text-gray-500 transform transition-transform" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                        </button>
+                    </h2>
+                    <div class="faq-content mt-4 text-gray-600" id="sss-6">Zorunlu hazırlık atlama sınavına başvuru yapmanıza gerek yoktur. Düzey belirleme sınavından yeterli notu alırsanız otomatik olarak dahil edilirsiniz, Yabancı Diller Yüksekokulu muafiyet sınavına girmeye hak kazanan öğrencileri duyuracaktır.</div>
+                </div>
+                <div class="faq-card bg-white rounded-lg border border-gray-100 p-6" role="listitem">
+                    <h2>
+                        <button type="button" class="faq-button w-full text-left flex justify-between items-center" aria-expanded="false" aria-controls="sss-7">
+                            <span class="text-lg font-medium text-gray-900">Kredi sistemi nasıl işliyor?</span>
+                            <svg class="w-5 h-5 text-gray-500 transform transition-transform" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                        </button>
+                    </h2>
+                    <div class="faq-content mt-4 text-gray-600" id="sss-7">Dört yıllık programlarda mezuniyet için toplam 240 AKTS tamamlanır. Bir dönemde ilk dört yarıyılda en fazla 30, beşinci yarıyıldan itibaren en fazla 40 AKTS alınabilir; bunlar zorunlu miktar değil, üst sınırdır. İki ve beş yıllık programlar ile not kuralları için <a href="ogrenci-isleri.html#sinav-not-kurallari" class="text-red-600 hover:text-red-700">sınav, not ve AKTS kurallarına</a> bakın. Tıp ve Diş Hekimliği fakülteleri bu kuralların kapsamı dışındadır.</div>
+                </div>
+                <div class="faq-card bg-white rounded-lg border border-gray-100 p-6" role="listitem">
+                    <h2>
+                        <button type="button" class="faq-button w-full text-left flex justify-between items-center" aria-expanded="false" aria-controls="sss-8">
+                            <span class="text-lg font-medium text-gray-900">Hazırlık sınıfı zorunlu mu?</span>
+                            <svg class="w-5 h-5 text-gray-500 transform transition-transform" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                        </button>
+                    </h2>
+                    <div class="faq-content mt-4 text-gray-600" id="sss-8">Eğer bölümünüz %100 veya %30 İngilizce ise zorunludur. Değilse isteğe bağlı hazırlık alabilirsiniz. Detaylı bilgi için <a href="hazirlik.html" class="text-red-600 hover:text-red-700">tıklayınız</a>.</div>
+                </div>
+                <div class="faq-card bg-white rounded-lg border border-gray-100 p-6" role="listitem">
+                    <h2>
+                        <button type="button" class="faq-button w-full text-left flex justify-between items-center" aria-expanded="false" aria-controls="sss-9">
+                            <span class="text-lg font-medium text-gray-900">Öğrenci e-postamı nasıl alabilirim?</span>
+                            <svg class="w-5 h-5 text-gray-500 transform transition-transform" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                        </button>
+                    </h2>
+                    <div class="faq-content mt-4 text-gray-600" id="sss-9">Kayıt olduktan sonra size SMS ile Hacettepe uzantılı e-posta bilgileri gelecektir. Eğer gelmediyse <a href="https://portal.hacettepe.edu.tr" class="text-red-600 hover:text-red-700">Hacettepe Portal</a> üzerinden kullanıcı adı ve şifre alıp erişebilirsiniz.</div>
+                </div>
+                <div class="faq-card bg-white rounded-lg border border-gray-100 p-6" role="listitem">
+                    <h2>
+                        <button type="button" class="faq-button w-full text-left flex justify-between items-center" aria-expanded="false" aria-controls="sss-10">
+                            <span class="text-lg font-medium text-gray-900">Hazırlık seviye belirleme sınavı online mı yoksa yüz yüze mi?</span>
+                            <svg class="w-5 h-5 text-gray-500 transform transition-transform" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                        </button>
+                    </h2>
+                    <div class="faq-content mt-4 text-gray-600" id="sss-10">Hazırlık seviye belirleme sınavı yüz yüze yapılacaktır. Hazırlık hakkında detaylı bilgi için <a href="hazirlik.html" class="text-red-600 hover:text-red-700">tıklayınız</a>.</div>
+                </div>
+                <div class="faq-card bg-white rounded-lg border border-gray-100 p-6" role="listitem">
+                    <h2>
+                        <button type="button" class="faq-button w-full text-left flex justify-between items-center" aria-expanded="false" aria-controls="sss-11">
+                            <span class="text-lg font-medium text-gray-900">Beytepe'de hangi bölümler var?</span>
+                            <svg class="w-5 h-5 text-gray-500 transform transition-transform" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                        </button>
+                    </h2>
+                    <div class="faq-content mt-4 text-gray-600" id="sss-11">Beytepe kampüsünde sağlık bölümleri ve meslek yüksek okulları dışındaki çoğu bölüm yer almaktadır. Beytepe kampüsündeki fakültelerin listesi için <a href="https://tr.wikipedia.org/wiki/Hacettepe_%C3%9Cniversitesi_Beytepe_Kamp%C3%BCs%C3%BC" class="text-red-600 hover:text-red-700">tıklayınız</a>.</div>
+                </div>
+                <div class="faq-card bg-white rounded-lg border border-gray-100 p-6" role="listitem">
+                    <h2>
+                        <button type="button" class="faq-button w-full text-left flex justify-between items-center" aria-expanded="false" aria-controls="sss-12">
+                            <span class="text-lg font-medium text-gray-900">Hacettepe yurtları ve öğrenci evi çıkmazsa ne yapabilirim?</span>
+                            <svg class="w-5 h-5 text-gray-500 transform transition-transform" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                        </button>
+                    </h2>
+                    <div class="faq-content mt-4 text-gray-600" id="sss-12">Beytepe kampüsü içerisinde Beytepe Kız KYK yurdu ve kampüste sayılan Emine Şerife Hanım kız KYK yurdu bulunmaktadır. Bu yurtlara becayiş yapabilirsiniz. Kampüste erkek KYK yurdu bulunmamaktadır. Özel yurt olarak Parlar Kız Öğrenci yurdu ve Atatepe Öğrenci Yurdu bulunmaktadır. Barınma olanakları hakkında detaylı bilgiye <a href='barinma.html' class='text-red-600 hover:text-red-700'>Barınma sayfasından</a>, çevredeki kyk yurtlarına ise <a href='cevredeki-kyklar.html' class='text-red-600 hover:text-red-700'>çevredeki KYK'lar</a> sayfasından bakabilirsiniz.</div>
+                </div>
+                <div class="faq-card bg-white rounded-lg border border-gray-100 p-6" role="listitem">
+                    <h2>
+                        <button type="button" class="faq-button w-full text-left flex justify-between items-center" aria-expanded="false" aria-controls="sss-13">
+                            <span class="text-lg font-medium text-gray-900">Online kayıt yeterli mi, ayrıca yüz yüze işlem yapmam gerekiyor mu?</span>
+                            <svg class="w-5 h-5 text-gray-500 transform transition-transform" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                        </button>
+                    </h2>
+                    <div class="faq-content mt-4 text-gray-600" id="sss-13">E-kayıt işlemi yeterlidir. Yüz yüze işlem yapmanıza gerek yoktur.</div>
+                </div>
+                <div class="faq-card bg-white rounded-lg border border-gray-100 p-6" role="listitem">
+                    <h2>
+                        <button type="button" class="faq-button w-full text-left flex justify-between items-center" aria-expanded="false" aria-controls="sss-14">
+                            <span class="text-lg font-medium text-gray-900">Kampüste servis var mı?</span>
+                            <svg class="w-5 h-5 text-gray-500 transform transition-transform" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                        </button>
+                    </h2>
+                    <div class="faq-content mt-4 text-gray-600" id="sss-14">Okul servisi ihaleyle belirlenir ve dönem başında açıklanır. Şu an için kesin bilgi bulunmamaktadır.</div>
+                </div>
+                <div class="faq-card bg-white rounded-lg border border-gray-100 p-6" role="listitem">
+                    <h2>
+                        <button type="button" class="faq-button w-full text-left flex justify-between items-center" aria-expanded="false" aria-controls="sss-15">
+                            <span class="text-lg font-medium text-gray-900">Okul yemekhanesi akşamları açık mı?</span>
+                            <svg class="w-5 h-5 text-gray-500 transform transition-transform" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                        </button>
+                    </h2>
+                    <div class="faq-content mt-4 text-gray-600" id="sss-15">Hacettepe Üniversitesi yemekhanesi 3 öğün yemek vermektedir. Saat 19.00'da kapanmaktadır.</div>
+                </div>
+                <div class="faq-card bg-white rounded-lg border border-gray-100 p-6" role="listitem">
+                    <h2>
+                        <button type="button" class="faq-button w-full text-left flex justify-between items-center" aria-expanded="false" aria-controls="sss-16">
+                            <span class="text-lg font-medium text-gray-900">Beytepe yurdu ve KYK yurdu aynı anda başvuru yapılabilir mi?</span>
+                            <svg class="w-5 h-5 text-gray-500 transform transition-transform" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                        </button>
+                    </h2>
+                    <div class="faq-content mt-4 text-gray-600" id="sss-16">Evet, hem Hacettepe yurtlarına hem de KYK yurtlarına başvuru yapabilirsiniz. Her iki yurda da kabul edildiğinizde birini tercih edebilirsiniz.</div>
+                </div>
+                <div class="faq-card bg-white rounded-lg border border-gray-100 p-6" role="listitem">
+                    <h2>
+                        <button type="button" class="faq-button w-full text-left flex justify-between items-center" aria-expanded="false" aria-controls="sss-17">
+                            <span class="text-lg font-medium text-gray-900">Ders seçimi ne zaman ve nasıl yapılacak?</span>
+                            <svg class="w-5 h-5 text-gray-500 transform transition-transform" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                        </button>
+                    </h2>
+                    <div class="faq-content mt-4 text-gray-600" id="sss-17">Ders seçimi tarihleri akademik takvimde belirtilmiştir. Kesin tarih ve detaylar için <a href="/page/akademik-takvim.html" class="text-red-600 hover:text-red-700">buraya tıklayınız</a>.</div>
+                </div>
+            </div>
+            <p id="faq-bos" class="text-gray-600 hidden" role="status">Aramanızla eşleşen soru bulunamadı.</p>
+        
+                <section class="hb-card">
+                    <h2 class="text-xl font-semibold text-gray-900 mb-3">İlgili İçerikler</h2>
+                    <ul class="space-y-2">
+                    <li><a href="/page/ogrenci-isleri.html" class="text-red-600 hover:text-red-700">Öğrenci İşleri</a></li>
+                    <li><a href="/page/kayit-islemleri.html" class="text-red-600 hover:text-red-700">Kayıt İşlemleri</a></li>
+                    <li><a href="/page/akademik-takvim.html" class="text-red-600 hover:text-red-700">Hacettepe Akademik Takvim 2026-2027</a></li>
+                    <li><a href="/page/barinma.html" class="text-red-600 hover:text-red-700">Hacettepe Yurt ve Barınma</a></li>
+                    </ul>
+                </section>
+        </main>
+
+        <!-- hbiz Footer -->
+        <footer class="hb-footer" role="contentinfo">
+            <div class="hb-footer-inner">
+                <div class="hb-footer-grid">
+                    <div class="hb-footer-brand">
+                        <img src="../assets/img/logo-120.png" alt="Hacettepe Bilgilendirme Logosu" width="40" height="40">
+                        <p>Hacettepe Üniversitesi öğrencileri ve adayları için<br>bağımsız, güncel ve doğru bilgi kaynağı.</p>
+                    </div>
+                    <div>
+                        <h2 class="hb-footer-heading">Hızlı Erişim</h2>
+                        <ul>
+                            <li><a href="/page/ogrenci-isleri.html">Öğrenci İşleri</a></li>
+                            <li><a href="/page/akademik-takvim.html">Akademik Takvim 2026-2027</a></li>
+                            <li><a href="/page/siralamalar.html">Bölüm Sıralamaları</a></li>
+                            <li><a href="/page/bolumler.html">Bölümler</a></li>
+                            <li><a href="/page/barinma.html">Barınma Olanakları</a></li>
+                            <li><a href="/page/kampus-haritasi.html">Kampüs Haritası</a></li>
+                            <li><a href="/page/dumansiz-kampus.html">Dumansız Kampüs</a></li>
+                            <li><a href="/page/ogrenci-topluluklari.html">Öğrenci Toplulukları</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h2 class="hb-footer-heading">Site</h2>
+                        <ul>
+                            <li><a href="/hakkinda.html">Site Hakkında</a></li>
+                            <li><a href="/page/iletisim.html">İletişim</a></li>
+                            <li><a href="/gizlilik.html">Gizlilik ve Çerezler</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="hb-footer-bottom">
+                    <span>© 2026 Hacettepe Bilgilendirme · Bağımsız Öğrenci Kaynağı</span>
+                    <a href="/hakkinda.html">Site Hakkında</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+    </div>
+
+    <script>
+        const kartlar = [...document.querySelectorAll('.faq-card')];
+
+        kartlar.forEach(kart => {
+            const button = kart.querySelector('button');
+            const content = kart.querySelector('.faq-content');
+            const icon = kart.querySelector('svg');
+            content.classList.add('hidden');
+            button.addEventListener('click', () => {
+                const acik = button.getAttribute('aria-expanded') === 'true';
+                button.setAttribute('aria-expanded', String(!acik));
+                content.classList.toggle('hidden', acik);
+                icon.classList.toggle('rotate-180', !acik);
+            });
+        });
+
+        document.getElementById('faq-search').addEventListener('input', e => {
+            const aranan = e.target.value.trim().toLocaleLowerCase('tr-TR');
+            let sayi = 0;
+            kartlar.forEach(kart => {
+                const uyar = kart.textContent.toLocaleLowerCase('tr-TR').includes(aranan);
+                kart.classList.toggle('hidden', !uyar);
+                if (uyar) sayi++;
+            });
+            document.getElementById('faq-bos').classList.toggle('hidden', sayi > 0);
+        });
+    </script>
+</body>
+</html>
